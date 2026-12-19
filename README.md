@@ -2,6 +2,9 @@
 
 A full-stack campus recruitment portfolio project using Python, Flask, MySQL, HTML, CSS, JavaScript, Bootstrap 5 and Chart.js. SQLite is an optional local demonstration mode.
 
+<img width="1897" height="856" alt="Screenshot 2026-12-19 202210" src="https://github.com/user-attachments/assets/34c87a47-079e-4776-87f8-53c169cd849f" />
+<img width="1892" height="857" alt="Screenshot 2026-12-19 202125" src="https://github.com/user-attachments/assets/ffb676ad-6cac-4aaf-9451-81aba1d705c9" />
+
 ## Windows + VS Code (quickest setup)
 
 1. Install Python 3.10+ from https://www.python.org/downloads/ (select **Add Python to PATH**), and VS Code from https://code.visualstudio.com/.
