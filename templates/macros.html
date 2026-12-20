@@ -1,0 +1,14 @@
+{% macro token(csrf_token) %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endmacro %}
+{% macro status(value) %}<span class="status status-{{ value|lower }}">{{ value }}</span>{% endmacro %}
+{% macro heading(title,subtitle) %}<div class="page-heading"><h1>{{ title }}</h1><p>{{ subtitle }}</p></div>{% endmacro %}
+{% macro empty(message) %}<div class="empty"><div class="empty-mark">◇</div><p>{{ message }}</p></div>{% endmacro %}
+{% macro field(label,name,value='',type='text',required=true) %}<label class="field"><span>{{ label }}</span><input class="form-control" type="{{ type }}" name="{{ name }}" value="{{ value if value is not none else '' }}" {% if required %}required{% endif %}></label>{% endmacro %}
+{% macro job_card(j,reason=[],applied=false,action=false,csrf='') %}
+<article class="job-card" data-search="{{ (j.title ~ ' ' ~ j.company ~ ' ' ~ j.location ~ ' ' ~ j.industry)|lower }}" data-eligible="{{ 'yes' if not reason else 'no' }}">
+<div class="job-top"><div class="company-logo">{{ j.company[:2]|upper }}</div><div><strong>{{ j.company }}</strong><small>{{ j.industry }}</small></div><span class="type-tag">{{ j.job_type }}</span></div>
+<h3>{{ j.title }}</h3><div class="job-meta"><span>⌖ {{ j.location }}</span><span>{{ j.salary }}</span></div>
+<p class="job-description">{{ j.description }}</p>
+<div class="job-criteria"><span>CGPA ≥ {{ j.min_cgpa }}</span><span>{{ j.max_backlogs }} backlog(s)</span><span>{{ j.graduation_year }} batch</span><span>{{ j.branches }}</span></div>
+<div class="job-deadline">Apply by {{ j.deadline }}</div>
+{% if action %}<div class="job-bottom">{% if applied %}<span class="status status-selected">Already applied</span>{% elif reason %}<div><span class="status status-rejected">Not eligible</span><small class="reason">{{ reason|join(' ') }}</small></div>{% else %}<span class="status status-selected">Eligible</span><form method="post" action="{{ url_for('apply',jid=j.id) }}">{{ token(csrf) }}<button class="btn btn-primary">Apply now</button></form>{% endif %}</div>{% endif %}
+</article>{% endmacro %}

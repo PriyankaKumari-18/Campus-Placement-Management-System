@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% from 'macros.html' import heading,job_card,empty %}{% block title %}Jobs · PlacementHub{% endblock %}{% block content %}
+{{ heading('Explore opportunities','Find campus jobs and see which roles match your profile.') }}
+<div class="filter-bar"><input type="search" class="form-control" id="jobSearch" placeholder="Search role, company or location" aria-label="Search jobs"><label class="check-label"><input type="checkbox" id="eligibleOnly"> Eligible only</label><span class="muted" id="resultCount">{{ jobs|length }} opportunities</span></div>
+<div class="jobs-grid" id="jobGrid">{% for j in jobs %}{{ job_card(j,reasons[j.id],j.id in applied,true,csrf_token) }}{% else %}{{ empty('There are no active placement drives at the moment.') }}{% endfor %}</div><div id="noMatches" hidden class="empty">No matching opportunities. Try another search.</div>
+{% endblock %}
